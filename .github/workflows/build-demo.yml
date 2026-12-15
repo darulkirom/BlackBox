@@ -33,17 +33,17 @@ jobs:
           distribution: temurin
           java-version: 11
 
-      - name: Build debug APK (32 & 64 bit)
+      - name: Build APK uji (64 & 32 bit)
         run: |
           chmod +x gradlew
-          ./gradlew assembleBlackBox64Debug assembleBlackBox32Debug --no-daemon --stacktrace
+          ./gradlew :poc:assembleArm64Debug :poc:assembleArm32Debug --no-daemon --stacktrace
 
       - name: Rilis APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/BlackBox64/debug/*.apk out/blackbox64.apk
-          cp app/build/outputs/apk/BlackBox32/debug/*.apk out/blackbox32.apk
-          gh release create "demo-${{ github.run_number }}" out/blackbox64.apk out/blackbox32.apk \
-            --title "Demo ${{ github.run_number }}" --notes "APK uji container dari commit ${{ github.sha }}"
+          cp $(find poc/build/outputs/apk/arm64/debug -name '*.apk' | head -1) out/uji-container-64.apk
+          cp $(find poc/build/outputs/apk/arm32/debug -name '*.apk' | head -1) out/uji-container-32.apk
+          gh release create "uji-${{ github.run_number }}" out/uji-container-64.apk out/uji-container-32.apk \
+            --title "Uji container ${{ github.run_number }}" --notes "APK uji container dari commit ${{ github.sha }}"

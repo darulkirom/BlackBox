@@ -1,5 +1,6 @@
 include ':Bcore'
 include ':app'
+include ':poc'
 include ':Bcore:black-fake'
 include ':Bcore:black-hook'
 include ':Bcore:pine-xposed'

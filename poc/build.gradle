@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    compileSdkVersion 32
+
+    defaultConfig {
+        minSdkVersion 21
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "0.1"
+    }
+
+    flavorDimensions "abi"
+    productFlavors {
+        arm64 {
+            dimension "abi"
+            applicationId "com.darulkirom.poc64"
+            ndk { abiFilters "arm64-v8a" }
+            resValue "string", "app_name", "Uji Container 64"
+        }
+        arm32 {
+            dimension "abi"
+            applicationId "com.darulkirom.poc32"
+            ndk { abiFilters "armeabi-v7a" }
+            resValue "string", "app_name", "Uji Container 32"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lintOptions {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation project(':Bcore')
+}
