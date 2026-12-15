@@ -17,9 +17,11 @@ jobs:
           distribution: temurin
           java-version: 11
 
-      - name: Pasang komponen Android SDK
+      - name: Pasang Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Pasang komponen SDK/NDK
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
           sdkmanager "platforms;android-30" "platforms;android-32" "build-tools;30.0.3" "ndk;23.1.7779620" "cmake;3.18.1"
 
       - name: Build debug APK (32 & 64 bit)
